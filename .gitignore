@@ -1,0 +1,5 @@
+# The dataset is not stored in the repository (download it from the Chicago Data Portal)
+raw_dataset.csv
+*.csv
+.ipynb_checkpoints/
+__pycache__/
