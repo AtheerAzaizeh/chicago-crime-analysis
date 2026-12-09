@@ -31,8 +31,14 @@ Test-set results; precision, recall and F1 are for the "arrest" class.
 
 - Non-linear models clearly beat the linear baseline. Logistic Regression missed most arrests (37.6% recall).
 - Gradient Boosting was the most accurate and the most precise: when it predicts an arrest, it is right 91% of the time.
-- Location matters most. Latitude, longitude and district were among the most important features, because incidents are geographically concentrated.
+- Crime type matters most. In a Random Forest, the IUCR code alone carries about 46% of the feature importance; the six location fields follow at about 8–9% each, and district adds about 1%.
 - Arrests are the minority class, so recall stays lower than precision for every model.
+
+![Feature importance for arrest prediction (Random Forest)](images/feature_importance.png)
+
+![Gradient Boosting confusion matrix on the test set](images/confusion_matrix_gradient_boosting.png)
+
+The confusion matrix shows the trade-off: of 22,416 incidents that ended in an arrest, the model found 12,517, and it raised only 1,212 false alarms among 61,101 incidents without one.
 
 ## Files
 
@@ -41,6 +47,7 @@ Test-set results; precision, recall and F1 are for the "arrest" class.
 | `Analysis.ipynb` | The full notebook with code, outputs and charts |
 | `Analysis_Report.pdf` | Written report: dataset description, cleaning steps, analysis and models |
 | `requirements.txt` | Python packages needed to run the notebook |
+| `images/` | Charts exported from the notebook |
 
 ## Run it
 
